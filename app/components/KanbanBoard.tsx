@@ -100,7 +100,22 @@ export default function KanbanBoard({ board }: KanbanBoardProps) {
       
       setColumns(newColumns);
       
-      // No need to update task order in database for this version
+      try {
+        await fetch('/api/tasks/reorder', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            tasks: newTasks.map((task, index) => ({
+              id: task.id,
+              order: index,
+            })),
+          }),
+        });
+      } catch (error) {
+        toast.error('Failed to update task order');
+      }
       return;
     }
     

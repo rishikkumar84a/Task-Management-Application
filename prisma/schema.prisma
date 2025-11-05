@@ -84,6 +84,7 @@ model Task {
   id          String    @id @default(cuid())
   title       String
   description String?
+  order       Int
   priority    String    @default("MEDIUM")
   dueDate     DateTime?
   columnId    String

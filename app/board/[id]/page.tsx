@@ -34,7 +34,7 @@ export default async function BoardPage({ params }: { params: { id: string } }) 
         include: {
           tasks: {
             orderBy: {
-              createdAt: 'desc',
+              order: 'asc',
             },
             include: {
               labels: true,
