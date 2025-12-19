@@ -1,7 +1,7 @@
 'use client';
 
 import { Label, Task } from '@prisma/client';
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import TaskModal from '@/app/components/TaskModal';
 
 interface TaskCardProps {
@@ -10,7 +10,7 @@ interface TaskCardProps {
   };
 }
 
-export default function TaskCard({ task }: TaskCardProps) {
+function TaskCard({ task }: TaskCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const getPriorityColor = (priority: string) => {
@@ -81,4 +81,8 @@ export default function TaskCard({ task }: TaskCardProps) {
       )}
     </>
   );
-} 
+}
+
+// Optimized with React.memo to prevent unnecessary re-renders when other tasks/columns change
+// This is critical for performance in lists where the parent (KanbanBoard) re-renders frequently
+export default memo(TaskCard);
